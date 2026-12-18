@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc Mừng Sinh Nhật - Bé Yêu ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: #080617; color: white; font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+  .wrap { width: min(100vw, 1000px); padding: 10px; }
+  canvas {
+    display: block; width: 100%; height: auto; aspect-ratio: 10 / 7;
+    background: #0d0a20; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px; box-shadow: 0 0 35px rgba(170,100,255,.18);
+    touch-action: none;
+  }
+  .tip { text-align: center; color: #d8c9ef; font-size: 13px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="screen" width="1000" height="700"></canvas>
+  <div class="tip">Nhấn vào hộp quà để mở · Kéo chuột hoặc dùng phím ← → để xoay bánh kem</div>
+</div>
+<script>
+const canvas = document.getElementById("screen");
+const ctx = canvas.getContext("2d");
+const W = canvas.width, H = canvas.height;
+const WHITE = "#ffffff", PINK = "#ff7db4", PURPLE = "#aa64ff";
+const GOLD = "#ffd25a", BG = "#0d0a20";
+const COUNT = 900;
+const rand = (a,b) => Math.random() * (b-a) + a;
+const choose = a => a[Math.floor(Math.random()*a.length)];
+const colors = [PINK, PURPLE, GOLD, WHITE];
+
+let particles = Array.from({length: COUNT}, () => ({
+  x: rand(0,W), y: rand(0,H), vx: 0, vy: 0, color: choose(colors)
+}));
+let cakePoints = Array.from({length: COUNT}, () => {
+  const angle = rand(0, Math.PI*2);
+  const layer = Math.floor(rand(0,3));
+  const radius = [125,105,82][layer];
+  const height = [0,55,110][layer];
+  const r = rand(radius*.75, radius);
+  return {x: Math.cos(angle)*r, y: height+rand(0,40), z: Math.sin(angle)*r};
+});
+let state = 0, startTime = performance.now(), rotation = 0;
+let dragging = false, lastMouseX = 0;
+const messages = [
+  "CHÚC MỪNG SINH NHẬT BÉ YÊU ❤️",
+  "Chúc bé tuổi mới thật nhiều niềm vui.",
+  "Luôn xinh tươi, hạnh phúc và bình an.",
+  "Cảm ơn bé đã đến bên anh.",
+  "Mong chúng ta sẽ có thật nhiều kỷ niệm",
+  "đẹp cùng nhau. Anh yêu bé nhiều lắm! ❤️"
+];
+
+function makeTextTargets(text, font, y) {
+  const off = document.createElement("canvas");
+  const o = off.getContext("2d");
+  o.font = font;
+  const width = o.measureText(text).width;
+  off.width = Math.ceil(width + 20); off.height = 110;
+  o.font = font; o.fillStyle = "#fff"; o.textBaseline = "middle";
+  o.fillText(text, 10, 55);
+  const data = o.getImageData(0,0,off.width,off.height).data;
+  const pts = [];
+  for (let yy=0; yy<off.height; yy+=3) {
+    for (let x=0; x<off.width; x+=3) {
+      if (data[(yy*off.width+x)*4+3] > 100) {
+        pts.push({x: W/2-width/2+x-10, y: y-55+yy});
+      }
+    }
+  }
+  if (!pts.length) pts.push({x:W/2,y});
+  for (let i=pts.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1)); [pts[i],pts[j]]=[pts[j],pts[i]];
+  }
+  return Array.from({length:COUNT},(_,i)=>pts[i%pts.length]);
+}
+const text1 = makeTextTargets("CHÚC MỪNG SINH NHẬT", "bold 38px Arial", 280);
+const text2 = makeTextTargets("BÉ YÊU <3", "bold 65px Arial", 350);
+
+function background(now) {
+  ctx.fillStyle = BG; ctx.fillRect(0,0,W,H);
+  for (let i=0;i<65;i++) {
+    const x=(i*173+Math.floor(now/35))%W, y=(i*97)%H;
+    ctx.fillStyle="rgba(150,125,200,.75)";
+    ctx.beginPath(); ctx.arc(x,y,1,0,Math.PI*2); ctx.fill();
+  }
+}
+function moveParticles(targets) {
+  particles.forEach((p,i)=>{
+    const t=targets[i], dx=t.x-p.x, dy=t.y-p.y;
+    p.vx=(p.vx+dx*.045)*.82; p.vy=(p.vy+dy*.045)*.82;
+    p.x+=p.vx; p.y+=p.vy;
+    ctx.fillStyle=p.color; ctx.beginPath();
+    ctx.arc(p.x,p.y,choose([2,2,3]),0,Math.PI*2); ctx.fill();
+  });
+}
+function drawGift() {
+  ctx.fillStyle="#41285a"; ctx.beginPath(); ctx.ellipse(500,507,150,22,0,0,Math.PI*2); ctx.fill();
+  roundRect(390,350,220,150,12,"#d22d6e");
+  roundRect(375,320,250,45,10,"#ff5a9b");
+  ctx.fillStyle=GOLD; ctx.fillRect(480,320,40,180); ctx.fillRect(390,350,220,25);
+  ctx.beginPath(); ctx.ellipse(472,302,33,22,-.3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(528,302,33,22,.3,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#fff0a0"; ctx.beginPath(); ctx.arc(500,305,13,0,Math.PI*2); ctx.fill();
+}
+function roundRect(x,y,w,h,r,color) {
+  ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect(x,y,w,h,r); ctx.fill();
+}
+function drawButton(label,x,y,w,h) {
+  roundRect(x,y,w,h,18,"#b44691");
+  ctx.strokeStyle="#ffbeda"; ctx.lineWidth=2; ctx.strokeRect(x+1,y+1,w-2,h-2);
+  ctx.fillStyle=WHITE; ctx.font="bold 38px Arial"; ctx.textAlign="center";
+  ctx.textBaseline="middle"; ctx.fillText(label,x+w/2,y+h/2);
+}
+function project(x,y,z) {
+  const rx=x*Math.cos(rotation)-z*Math.sin(rotation);
+  const rz=x*Math.sin(rotation)+z*Math.cos(rotation);
+  const scale=350/(350+rz+250);
+  return {x:W/2+rx*scale,y:400-y*scale+rz*.15};
+}
+function drawCake() {
+  const layers=[
+    [125,0,45,"#ff7db4"],[105,55,45,"#ffb9d2"],[82,110,40,"#ffdee8"]
+  ];
+  layers.forEach(([radius,height,thick,color])=>{
+    const top=[], bottom=[];
+    for(let i=0;i<=64;i++){
+      const a=Math.PI*2*i/64, x=Math.cos(a)*radius, z=Math.sin(a)*radius;
+      top.push(project(x,height+thick,z)); bottom.push(project(x,height,z));
+    }
+    for(let i=0;i<64;i++){
+      ctx.fillStyle=color; ctx.beginPath();
+      ctx.moveTo(top[i].x,top[i].y); ctx.lineTo(top[i+1].x,top[i+1].y);
+      ctx.lineTo(bottom[i+1].x,bottom[i+1].y); ctx.lineTo(bottom[i].x,bottom[i].y);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.fillStyle="#ffe1eb"; ctx.beginPath();
+    top.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+    ctx.closePath(); ctx.fill();
+  });
+  [-35,0,35].forEach(x=>{
+    const a=project(x,150,0), b=project(x,190,0), f=project(x,200,0);
+    ctx.strokeStyle=GOLD; ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    ctx.fillStyle="#ffb432"; ctx.beginPath(); ctx.arc(f.x,f.y,7,0,Math.PI*2); ctx.fill();
+  });
+  [[-55,0],[55,0],[0,-55]].forEach(([x,z])=>{
+    const p=project(x,150,z); ctx.fillStyle="#e61e5a";
+    ctx.beginPath(); ctx.arc(p.x,p.y,10,0,Math.PI*2); ctx.fill();
+  });
+}
+function drawCakeParticles() {
+  particles.forEach((p,i)=>{
+    const q=cakePoints[i], t=project(q.x,q.y,q.z);
+    p.x+=(t.x-p.x)*.045; p.y+=(t.y-p.y)*.045;
+    ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,2.3,0,Math.PI*2); ctx.fill();
+  });
+}
+function centered(text,y,font,color) {
+  ctx.font=font; ctx.fillStyle=color; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText(text,W/2,y);
+}
+function draw(now) {
+  background(now);
+  if(state===0){
+    moveParticles(text1);
+    if(now-startTime>4500){state=1;startTime=now;}
+  } else if(state===1){
+    moveParticles(text2);
+    if(now-startTime>4000) state=2;
+  } else if(state===2){
+    centered("Có một món quà dành cho bé!",200,"bold 38px Arial",PINK);
+    drawGift();
+    centered("Nhấn vào hộp quà để mở ❤️",550,"25px Arial",WHITE);
+  } else if(state===3){
+    centered("Chúc Mừng Sinh Nhật!",180,"bold 65px Arial",PINK);
+    messages.forEach((line,i)=>{
+      ctx.font="25px Arial"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillStyle=i===0?GOLD:WHITE; ctx.fillText(line,W/2,280+i*43);
+    });
+    drawButton("➜",450,580,100,60);
+  } else if(state===4){
+    drawCakeParticles();
+    if(now-startTime>3500) state=5;
+  } else if(state===5){
+    drawCake();
+    centered("Chúc Mừng Sinh Nhật ❤️",105,"bold 32px Arial",PINK);
+  }
+  requestAnimationFrame(draw);
+}
+function canvasPoint(e) {
+  const r=canvas.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+}
+canvas.addEventListener("pointerdown",e=>{
+  const p=canvasPoint(e);
+  if(state===2 && p.x>=375 && p.x<=625 && p.y>=280 && p.y<=510){
+    state=3;
+  } else if(state===3 && p.x>=450 && p.x<=550 && p.y>=580 && p.y<=640){
+    state=4; startTime=performance.now();
+  } else if(state===5){
+    dragging=true; lastMouseX=p.x; canvas.setPointerCapture(e.pointerId);
+  }
+});
+canvas.addEventListener("pointermove",e=>{
+  if(dragging && state===5){
+    const p=canvasPoint(e); rotation+=(p.x-lastMouseX)*.012; lastMouseX=p.x;
+  }
+});
+canvas.addEventListener("pointerup",()=>dragging=false);
+canvas.addEventListener("pointercancel",()=>dragging=false);
+window.addEventListener("keydown",e=>{
+  if(state===5 && e.key==="ArrowLeft") rotation-=.15;
+  if(state===5 && e.key==="ArrowRight") rotation+=.15;
+});
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
