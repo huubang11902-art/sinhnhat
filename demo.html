@@ -1,0 +1,1968 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Star - Cửa hàng điện thoại</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fc;
+    color: #222;
+}
+
+.topbar {
+    background: #082d78;
+    color: white;
+    padding: 10px 5%;
+    font-size: 13px;
+}
+
+header {
+    background: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #0754bd;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.search-box {
+    display: flex;
+    flex: 1;
+    max-width: 550px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px 0 0 5px;
+}
+
+.search-box button,
+.product-card button {
+    background: #0754bd;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.search-box button {
+    border-radius: 0 5px 5px 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.header-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #0754bd;
+    font-weight: bold;
+}
+
+.cart {
+    cursor: pointer;
+    color: #0754bd;
+    font-weight: bold;
+}
+
+nav {
+    background: #0754bd;
+    padding: 14px 5%;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #ffdf45;
+}
+
+.banner {
+    margin: 20px auto;
+    width: 90%;
+    min-height: 220px;
+    background: linear-gradient(120deg, #0754bd, #58a4ff);
+    border-radius: 12px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px;
+}
+
+.banner h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+/* BANNER KHUYẾN MÃI */
+
+.promotion-banner {
+    width: 90%;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(120deg, #e53935, #ff8a00);
+    text-align: center;
+}
+
+.promotion-banner h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.promotion-banner p {
+    line-height: 1.7;
+}
+
+.promotion-banner strong {
+    color: #fff000;
+    font-size: 23px;
+}
+
+.benefits {
+    width: 90%;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.benefit {
+    background: white;
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 8px;
+    color: #0754bd;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    margin: 25px auto;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    color: #0754bd;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters button {
+    padding: 9px 18px;
+    border: 1px solid #0754bd;
+    background: white;
+    color: #0754bd;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #0754bd;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid #eee;
+    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 18px #0002;
+}
+
+.product-image {
+    position: relative;
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #e53935;
+    color: white;
+    padding: 7px 9px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.product-card h3 {
+    font-size: 16px;
+    min-height: 40px;
+}
+
+.price {
+    color: #e53935;
+    font-weight: bold;
+    font-size: 18px;
+    margin: 10px 0 5px;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 13px;
+}
+
+.discount-info {
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.product-card button {
+    width: 100%;
+    border-radius: 5px;
+    margin-top: 12px;
+}
+
+footer {
+    background: #082d78;
+    color: white;
+    padding: 35px 5%;
+    margin-top: 40px;
+    line-height: 1.8;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #777;
+}
+
+.modal-content h2 {
+    color: #0754bd;
+    margin-bottom: 20px;
+}
+
+.modal-content label {
+    display: block;
+    margin: 12px 0 7px;
+    font-weight: bold;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.modal-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    background: #0754bd;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modal-btn:hover {
+    background: #003c91;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #ddd;
+    padding: 13px 0;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.quantity button {
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+.remove-btn {
+    color: red;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.cart-total {
+    text-align: right;
+    font-size: 19px;
+    font-weight: bold;
+    color: #e53935;
+    margin-top: 20px;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+.option-price {
+    color: #e53935;
+    font-weight: bold;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+/* THANH TOÁN */
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.payment-option {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+.payment-option:hover {
+    border-color: #0754bd;
+    background: #f0f6ff;
+}
+
+.payment-option input {
+    width: 18px !important;
+    height: 18px;
+    accent-color: #0754bd;
+}
+
+.payment-option strong {
+    color: #0754bd;
+}
+
+.payment-option p {
+    font-size: 13px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.payment-icon {
+    font-size: 25px;
+    width: 35px;
+    text-align: center;
+}
+
+.payment-note {
+    color: #777;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.payment-result {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.qr-image {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 15px auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.address-form {
+    display: none;
+    margin-top: 20px;
+}
+
+.address-form input,
+.address-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.address-form textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.back-btn {
+    width: 100%;
+    padding: 11px;
+    margin-top: 10px;
+    background: #777;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* THÔNG BÁO */
+
+.toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #16a34a;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    z-index: 2000;
+    display: none;
+}
+
+/* GOOGLE VÀ FACEBOOK */
+
+.social-login {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.social-login p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.social-btn {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.google-btn {
+    color: #333;
+}
+
+.facebook-btn {
+    color: white;
+    background: #1877F2;
+    border: none;
+}
+
+.social-btn:hover {
+    opacity: 0.85;
+}
+
+.social-icon {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.switch-auth {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.switch-auth span {
+    color: #0754bd;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media(max-width: 1100px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .banner h1 {
+        font-size: 25px;
+    }
+
+    .promotion-banner h2 {
+        font-size: 21px;
+    }
+}
+
+@media(max-width: 450px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <span>Chào mừng đến với Mobile Star</span>
+</div>
+
+<header>
+    <div class="logo">MOBILE STAR</div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="Tìm kiếm điện thoại..."
+        oninput="searchProduct()">
+
+        <button onclick="searchProduct()">Tìm kiếm</button>
+    </div>
+
+    <div class="header-actions" id="headerActions">
+        <button onclick="openLogin()">Đăng nhập</button>
+        <button onclick="openRegister()">Đăng ký</button>
+
+        <div class="cart" onclick="openCart()">
+            🛒 Giỏ hàng (<span id="cartCount">0</span>)
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="#" onclick="filterProduct('Tất cả',this); return false;">Trang chủ</a>
+    <a href="#" onclick="filterProduct('iPhone',this); return false;">iPhone</a>
+    <a href="#" onclick="filterProduct('Samsung',this); return false;">Samsung</a>
+    <a href="#" onclick="filterProduct('Xiaomi',this); return false;">Xiaomi</a>
+    <a href="#" onclick="filterProduct('OPPO',this); return false;">OPPO</a>
+    <a href="#" onclick="filterProduct('vivo',this); return false;">vivo</a>
+</nav>
+
+<div class="banner">
+    <h1>THẾ GIỚI ĐIỆN THOẠI</h1>
+    <p>Khám phá những mẫu điện thoại mới tại Mobile Star</p>
+    <p>Chất lượng tốt - Giá cả hợp lý - Phục vụ tận tâm</p>
+</div>
+
+<!-- CHƯƠNG TRÌNH KHUYẾN MÃI -->
+
+<div class="promotion-banner">
+    <h2>🔥 SIÊU SALE MOBILE STAR 🔥</h2>
+    <p>Ưu đãi đặc biệt dành cho khách hàng mua điện thoại</p>
+    <p>Giảm giá lên đến <strong>20%</strong></p>
+    <p>Nhanh tay chọn sản phẩm yêu thích ngay hôm nay!</p>
+</div>
+
+<div class="benefits">
+    <div class="benefit">🚚 Giao hàng toàn quốc</div>
+    <div class="benefit">🛡️ Bảo hành chính hãng</div>
+    <div class="benefit">💳 Thanh toán tiện lợi</div>
+    <div class="benefit">
+        🎧 Hỗ trợ khách hàng:<br>
+        0899697675 (anh Bảo)
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="section-title">SẢN PHẨM ĐANG KHUYẾN MÃI</h2>
+
+    <div class="filters">
+        <button class="active" onclick="filterProduct('Tất cả',this)">Tất cả</button>
+        <button onclick="filterProduct('iPhone',this)">iPhone</button>
+        <button onclick="filterProduct('Samsung',this)">Samsung</button>
+        <button onclick="filterProduct('Xiaomi',this)">Xiaomi</button>
+        <button onclick="filterProduct('OPPO',this)">OPPO</button>
+        <button onclick="filterProduct('vivo',this)">vivo</button>
+    </div>
+
+    <div class="products" id="productList"></div>
+</div>
+
+<footer>
+    <h2>MOBILE STAR</h2>
+    <p>Địa chỉ: Cần Thơ, Việt Nam</p>
+    <p>Hotline: 0899697675 (anh Bảo)</p>
+    <p>Email: mobilestar@gmail.com</p>
+    <p>© 2026 Mobile Star. Website bán điện thoại demo.</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<!-- CHỌN SẢN PHẨM -->
+
+<div class="modal" id="productModal">
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('productModal')">&times;</span>
+
+        <h2>Chọn sản phẩm</h2>
+        <h3 id="selectedProductName"></h3>
+
+        <label>Màu sắc</label>
+        <select id="productColor">
+            <option>Đen</option>
+            <option>Trắng</option>
+            <option>Xanh</option>
+            <option>Tím</option>
+        </select>
+
+        <label>Dung lượng</label>
+        <select id="productStorage" onchange="updateOptionPrice()">
+            <option value="128">128GB</option>
+            <option value="256">256GB</option>
+            <option value="512">512GB</option>
+        </select>
+
+        <label>Số lượng</label>
+        <input type="number" id="productQuantity" min="1" value="1">
+
+        <p class="option-price" id="optionPrice"></p>
+
+        <button class="modal-btn" onclick="confirmAddToCart()">
+            Thêm vào giỏ hàng
+        </button>
+    </div>
+</div>
+
+<!-- GIỎ HÀNG -->
+
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('cartModal')">&times;</span>
+
+        <h2>GIỎ HÀNG CỦA BẠN</h2>
+
+        <div id="cartList"></div>
+        <div class="cart-total" id="cartTotal"></div>
+
+        <button class="modal-btn" onclick="checkout()">
+            Tiến hành đặt hàng
+        </button>
+    </div>
+</div>
+
+<!-- ĐĂNG NHẬP / ĐĂNG KÝ -->
+
+<div class="modal" id="authModal">
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('authModal')">&times;</span>
+
+        <h2 id="authTitle">Đăng nhập</h2>
+
+        <form id="authForm" onsubmit="handleAuth(event)">
+
+            <div id="nameField" style="display:none">
+                <label>Họ và tên</label>
+                <input type="text" id="authName" autocomplete="name">
+            </div>
+
+            <label>Email</label>
+            <input type="email" id="authEmail" autocomplete="email" required>
+
+            <label>Mật khẩu</label>
+            <input type="password" id="authPassword"
+                   minlength="6" autocomplete="current-password" required>
+
+            <button class="modal-btn" type="submit" id="authSubmit">
+                Đăng nhập
+            </button>
+
+        </form>
+
+        <div class="social-login">
+            <p>Hoặc đăng nhập bằng</p>
+
+            <button type="button"
+            class="social-btn google-btn"
+            onclick="loginGoogle()">
+                <span class="social-icon">🌐</span>
+                Đăng nhập bằng Google
+            </button>
+
+            <button type="button"
+            class="social-btn facebook-btn"
+            onclick="loginFacebook()">
+                <span class="social-icon">f</span>
+                Đăng nhập bằng Facebook
+            </button>
+        </div>
+
+        <div class="switch-auth">
+            <p id="switchText">
+                Chưa có tài khoản?
+                <span onclick="openRegister()">Đăng ký ngay</span>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- THANH TOÁN -->
+
+<div class="modal" id="paymentModal">
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+
+        <h2>PHƯƠNG THỨC THANH TOÁN</h2>
+
+        <div id="paymentChoices">
+
+            <p>Vui lòng chọn phương thức thanh toán:</p>
+
+            <div class="payment-methods">
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="Visa">
+                    <span class="payment-icon">💳</span>
+                    <div>
+                        <strong>Visa</strong>
+                        <p>Thanh toán bằng thẻ Visa</p>
+                    </div>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="MasterCard">
+                    <span class="payment-icon">💳</span>
+                    <div>
+                        <strong>MasterCard</strong>
+                        <p>Thanh toán bằng thẻ MasterCard</p>
+                    </div>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="Ngân hàng nội địa">
+                    <span class="payment-icon">🏦</span>
+                    <div>
+                        <strong>Ngân hàng nội địa</strong>
+                        <p>Thanh toán qua ngân hàng trong nước</p>
+                    </div>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="Thanh toán khi nhận hàng">
+                    <span class="payment-icon">🚚</span>
+                    <div>
+                        <strong>Thanh toán khi nhận hàng</strong>
+                        <p>Thanh toán tiền khi nhận điện thoại</p>
+                    </div>
+                </label>
+
+            </div>
+
+            <div class="cart-total" id="paymentTotal"></div>
+
+            <button class="modal-btn" onclick="confirmPayment()">
+                Xác nhận
+            </button>
+        </div>
+
+        <div class="payment-result" id="qrPayment">
+
+            <h3>QUÉT MÃ QR ĐỂ THANH TOÁN</h3>
+
+            <p>Vui lòng sử dụng ứng dụng ngân hàng để quét mã QR.</p>
+
+            <img src="payment-qr.png"
+            alt="Mã QR thanh toán"
+            class="qr-image"
+            onerror="this.alt='Không tìm thấy ảnh QR';">
+
+            <p class="payment-note">
+                Vui lòng kiểm tra thông tin người nhận và số tiền
+                trước khi thực hiện thanh toán.
+            </p>
+
+            <div class="cart-total" id="qrTotal"></div>
+
+            <button class="modal-btn" onclick="finishOrder()">
+                Hoàn tất
+            </button>
+
+            <button class="back-btn" onclick="backToPayment()">
+                Quay lại
+            </button>
+        </div>
+
+        <form class="address-form" id="addressForm"
+        onsubmit="confirmCOD(event)">
+
+            <h3>THÔNG TIN GIAO HÀNG</h3>
+
+            <label>Họ và tên người nhận</label>
+            <input type="text" id="customerName"
+            placeholder="Nhập họ và tên" required>
+
+            <label>Số điện thoại</label>
+            <input type="tel" id="customerPhone"
+            placeholder="Nhập số điện thoại"
+            pattern="[0-9]{10,11}" required>
+
+            <label>Địa chỉ giao hàng</label>
+            <textarea id="customerAddress"
+            placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố"
+            required></textarea>
+
+            <div class="cart-total" id="codTotal"></div>
+
+            <button class="modal-btn" type="submit">
+                Xác nhận đặt hàng
+            </button>
+
+            <button class="back-btn" type="button" onclick="backToPayment()">
+                Quay lại
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<!-- FIREBASE -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+
+// ==================================
+// CẤU HÌNH FIREBASE
+// ==================================
+
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    appId: "YOUR_APP_ID"
+};
+
+let firebaseReady = false;
+let firebaseAuth = null;
+
+if (
+    firebaseConfig.apiKey !== "YOUR_API_KEY" &&
+    firebaseConfig.authDomain !== "YOUR_PROJECT_ID.firebaseapp.com"
+) {
+    try {
+        firebase.initializeApp(firebaseConfig);
+        firebaseAuth = firebase.auth();
+        firebaseReady = true;
+    } catch (error) {
+        console.error("Firebase error:", error);
+    }
+}
+
+// ==================================
+// DỮ LIỆU TÀI KHOẢN
+// ==================================
+
+let accounts = JSON.parse(localStorage.getItem("accounts")) || [];
+
+let currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
+
+let authMode = "login";
+
+// ==================================
+// DỮ LIỆU SẢN PHẨM
+// ==================================
+
+// discount là phần trăm giảm giá của từng sản phẩm.
+
+const products = [
+    {
+        id:1,
+        name:"iPhone 16 128GB",
+        brand:"iPhone",
+        price:24990000,
+        oldPrice:27990000,
+        discount:15,
+        baseStorage:128,
+        image:"https://res.cloudinary.com/telia-pim/image/upload/v1725969455/pood/apple/nutitelefonid/iphone-16/sinine/128-gb/myec3hxa/apple-iphone-16-nutitelefon-sinine-eest-tagant-koos.png"
+    },
+    {
+        id:2,
+        name:"Samsung Galaxy S25",
+        brand:"Samsung",
+        price:22990000,
+        oldPrice:25990000,
+        discount:10,
+        baseStorage:256,
+        image:"https://www.samsung-online.com.ua/uploads/shop/products/large/6f6f652b3f50172e00556f1722320766.jpg"
+    },
+    {
+        id:3,
+        name:"Xiaomi 15",
+        brand:"Xiaomi",
+        price:19990000,
+        oldPrice:22990000,
+        discount:12,
+        baseStorage:256,
+        image:"https://i02.appmifile.com/568_operator_sg/18/02/2025/abf93dade4d15b2c7a0b73acfd938c8a.png"
+    },
+    {
+        id:4,
+        name:"OPPO Reno14 F",
+        brand:"OPPO",
+        price:13990000,
+        oldPrice:15990000,
+        discount:15,
+        baseStorage:256,
+        image:"https://cdn-next.cybassets.com/media/W1siZiIsIjc4NzcvcHJvZHVjdHMvYzc2NjAyMjQzYjg4N2QxYjVlYzZhZTE2OWVhNzAxNTg4ODVlNzZhZWE5MWIxZjU1NDFmNTY2ZDdmYTNlZmQwYi5wbmciXV0.png?sha=78b3f34a64e93017"
+    },
+    {
+        id:5,
+        name:"vivo V60",
+        brand:"vivo",
+        price:16990000,
+        oldPrice:19990000,
+        discount:10,
+        baseStorage:256,
+        image:"https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1756384028156/22d73ab0ac712fb2ff68a97cca2ba619.png"
+    },
+    {
+        id:6,
+        name:"iPhone 18 Pro",
+        brand:"iPhone",
+        price:37590000,
+        oldPrice:39990000,
+        discount:8,
+        baseStorage:256,
+        image:"https://datacomp.sk/apple-iphone-18-pro-256gb-cierny_i535253.jpg"
+    },
+    {
+        id:7,
+        name:"iPhone 17 Pro Max",
+        brand:"iPhone",
+        price:34490000,
+        oldPrice:37990000,
+        discount:15,
+        baseStorage:256,
+        image:"https://uno.ma/pub/media/catalog/product/cache/af8d7fd2c4634f9c922fba76a4a30c04/i/p/ip17pro-max-o-.jpg"
+    },
+    {
+        id:8,
+        name:"Samsung Galaxy S26 Ultra",
+        brand:"Samsung",
+        price:32490000,
+        oldPrice:40990000,
+        discount:20,
+        baseStorage:256,
+        image:"https://de2kqc9pq55cj.cloudfront.net/_img_productos/samsung-s26-ultra-5g-12gb-256gb-violeta-foto1.jpg"
+    },
+    {
+        id:9,
+        name:"Samsung Galaxy A57 5G",
+        brand:"Samsung",
+        price:12490000,
+        oldPrice:13990000,
+        discount:10,
+        baseStorage:128,
+        image:"https://www.imobily.eu/image/cache/catalog/samsung/GalaxyA57/awesomelilac/1-800x800.jpg"
+    },
+    {
+        id:10,
+        name:"Samsung Galaxy A17 5G",
+        brand:"Samsung",
+        price:7090000,
+        oldPrice:7990000,
+        discount:10,
+        baseStorage:128,
+        image:"https://media2.nbb-cdn.de/images/products/Galaxy-A17-5G-Blau-Front-Back_ddd0.png"
+    },
+    {
+        id:11,
+        name:"Xiaomi Redmi Note 15 Pro+ 5G",
+        brand:"Xiaomi",
+        price:10679000,
+        oldPrice:11990000,
+        discount:12,
+        baseStorage:256,
+        image:"https://xiaomiofficial.hu/cdn/shop/files/note15proplusblackcopy.webp?v=1768917761"
+    },
+    {
+        id:12,
+        name:"Xiaomi 17T 5G",
+        brand:"Xiaomi",
+        price:14490000,
+        oldPrice:15990000,
+        discount:15,
+        baseStorage:256,
+        image:"https://i02.appmifile.com/94_operator_sg/26/05/2026/bb9a9c4a1f7bf0c9765c49f79407b39d.png"
+    },
+    {
+        id:14,
+        name:"OPPO A6c",
+        brand:"OPPO",
+        price:4690000,
+        oldPrice:5290000,
+        discount:8,
+        baseStorage:128,
+        image:"https://www.oppo.com/content/dam/oppo_com/common/mkt/v2-2/a6c-en/feature/640-640-purple.png"
+    },
+    {
+        id:15,
+        name:"vivo Y29 4G",
+        brand:"vivo",
+        price:5990000,
+        oldPrice:6990000,
+        discount:10,
+        baseStorage:128,
+        image:"https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1740386004625/4806be9d45eed3eb718247ea02b5bcf7.png"
+    }
+];
+
+let currentBrand = "Tất cả";
+let selectedProduct = null;
+let cartItems = [];
+let toastTimer = null;
+
+// ==================================
+// HÀM CHUNG
+// ==================================
+
+function formatMoney(number) {
+    return Math.round(number).toLocaleString("vi-VN") + "đ";
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = "✓ " + message;
+    toast.style.display = "block";
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function() {
+        toast.style.display = "none";
+    }, 2000);
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+// TÍNH GIÁ SAU KHI GIẢM
+
+function getDiscountPrice(price, discount) {
+    return Math.round(price * (100 - discount) / 100);
+}
+
+// ==================================
+// HIỂN THỊ SẢN PHẨM
+// ==================================
+
+function displayProducts(data) {
+    const list = document.getElementById("productList");
+
+    list.innerHTML = "";
+
+    if (data.length === 0) {
+        list.innerHTML = "<p>Không tìm thấy sản phẩm.</p>";
+        return;
+    }
+
+    data.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const imageBox = document.createElement("div");
+        imageBox.className = "product-image";
+
+        const img = document.createElement("img");
+        img.src = product.image;
+        img.alt = product.name;
+
+        img.onerror = function() {
+            this.onerror = null;
+            this.src = "https://placehold.co/400x400?text=Mobile+Star";
+        };
+
+        const badge = document.createElement("span");
+        badge.className = "discount-badge";
+        badge.textContent = "-" + product.discount + "%";
+
+        imageBox.append(img, badge);
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        // Giá gốc
+        const oldPrice = document.createElement("p");
+        oldPrice.className = "old-price";
+        oldPrice.textContent = formatMoney(product.price);
+
+        // Giá sau giảm
+        const price = document.createElement("p");
+        price.className = "price";
+        price.textContent = formatMoney(
+            getDiscountPrice(product.price, product.discount)
+        );
+
+        const discountInfo = document.createElement("p");
+        discountInfo.className = "discount-info";
+        discountInfo.textContent =
+            "Tiết kiệm " +
+            formatMoney(product.price -
+            getDiscountPrice(product.price, product.discount));
+
+        const button = document.createElement("button");
+        button.textContent = "Thêm vào giỏ hàng";
+
+        button.onclick = function() {
+            openProductOptions(product.id);
+        };
+
+        card.append(
+            imageBox,
+            name,
+            oldPrice,
+            price,
+            discountInfo,
+            button
+        );
+
+        list.appendChild(card);
+    });
+}
+
+function filterProduct(brand, button) {
+    currentBrand = brand;
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button && button.classList) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll(".filters button").forEach(btn => {
+            if (btn.textContent.trim() === brand) {
+                btn.classList.add("active");
+            }
+        });
+    }
+
+    searchProduct();
+}
+
+function searchProduct() {
+    const keyword = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const result = products.filter(product => {
+        const matchBrand =
+            currentBrand === "Tất cả" ||
+            product.brand === currentBrand;
+
+        const matchName =
+            product.name.toLowerCase().includes(keyword) ||
+            product.brand.toLowerCase().includes(keyword);
+
+        return matchBrand && matchName;
+    });
+
+    displayProducts(result);
+}
+
+// ==================================
+// CHỌN SẢN PHẨM
+// ==================================
+
+function openProductOptions(productId) {
+    selectedProduct = products.find(p => p.id === productId);
+
+    document.getElementById("selectedProductName").textContent =
+        selectedProduct.name;
+
+    const colorSelect = document.getElementById("productColor");
+
+    colorSelect.innerHTML = "";
+
+    let colors = ["Đen", "Trắng", "Xanh"];
+
+    if (selectedProduct.brand === "OPPO") {
+        colors = ["Trắng", "Tím", "Tím đen"];
+    }
+
+    if (selectedProduct.brand === "Xiaomi") {
+        colors = ["Đen", "Trắng", "Tím"];
+    }
+
+    colors.forEach(color => {
+        const option = document.createElement("option");
+        option.value = color;
+        option.textContent = color;
+        colorSelect.appendChild(option);
+    });
+
+    const storageSelect = document.getElementById("productStorage");
+
+    storageSelect.value = String(selectedProduct.baseStorage);
+
+    document.getElementById("productQuantity").value = 1;
+
+    updateOptionPrice();
+
+    document.getElementById("productModal").style.display = "flex";
+}
+
+// TÍNH GIÁ THEO DUNG LƯỢNG VÀ GIẢM GIÁ
+
+function getVariantPrice(product, storage) {
+    const difference = {
+        128: 0,
+        256: 2000000,
+        512: 5000000
+    };
+
+    const originalPrice = product.price +
+        difference[storage] -
+        difference[product.baseStorage];
+
+    return getDiscountPrice(originalPrice, product.discount);
+}
+
+function updateOptionPrice() {
+    if (!selectedProduct) return;
+
+    const storage = Number(
+        document.getElementById("productStorage").value
+    );
+
+    const originalPrice =
+        selectedProduct.price +
+        ({
+            128: 0,
+            256: 2000000,
+            512: 5000000
+        })[storage] -
+        ({
+            128: 0,
+            256: 2000000,
+            512: 5000000
+        })[selectedProduct.baseStorage];
+
+    const salePrice = getVariantPrice(selectedProduct, storage);
+
+    document.getElementById("optionPrice").innerHTML =
+        "Giá gốc: <span style='text-decoration:line-through;color:#999'>" +
+        formatMoney(originalPrice) +
+        "</span><br>" +
+        "Giảm giá: -" + selectedProduct.discount + "%<br>" +
+        "Giá khuyến mãi: <strong>" +
+        formatMoney(salePrice) +
+        "</strong>";
+}
+
+function confirmAddToCart() {
+    if (!selectedProduct) return;
+
+    const color = document.getElementById("productColor").value;
+
+    const storage = Number(
+        document.getElementById("productStorage").value
+    );
+
+    const quantity = Number(
+        document.getElementById("productQuantity").value
+    );
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+        alert("Vui lòng nhập số lượng hợp lệ.");
+        return;
+    }
+
+    // Lưu giá đã giảm vào giỏ hàng
+    const price = getVariantPrice(selectedProduct, storage);
+
+    const existing = cartItems.find(item =>
+        item.id === selectedProduct.id &&
+        item.color === color &&
+        item.storage === storage
+    );
+
+    if (existing) {
+        existing.quantity += quantity;
+    } else {
+        cartItems.push({
+            id: selectedProduct.id,
+            name: selectedProduct.name,
+            color: color,
+            storage: storage,
+            price: price,
+            quantity: quantity,
+            discount: selectedProduct.discount
+        });
+    }
+
+    updateCartCount();
+    closeModal("productModal");
+
+    showToast("Đã thêm sản phẩm khuyến mãi vào giỏ hàng!");
+}
+
+// ==================================
+// GIỎ HÀNG
+// ==================================
+
+function updateCartCount() {
+    const count = cartItems.reduce(
+        (total, item) => total + item.quantity, 0
+    );
+
+    const countElement = document.getElementById("cartCount");
+
+    if (countElement) {
+        countElement.textContent = count;
+    }
+}
+
+function openCart() {
+    displayCart();
+    document.getElementById("cartModal").style.display = "flex";
+}
+
+function displayCart() {
+    const cartList = document.getElementById("cartList");
+    const cartTotal = document.getElementById("cartTotal");
+
+    cartList.innerHTML = "";
+
+    if (cartItems.length === 0) {
+        cartList.innerHTML =
+            '<div class="empty">Giỏ hàng của bạn đang trống.</div>';
+
+        cartTotal.textContent = "Tổng tiền: 0đ";
+        return;
+    }
+
+    let total = 0;
+
+    cartItems.forEach((item, index) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        const div = document.createElement("div");
+        div.className = "cart-item";
+
+        const info = document.createElement("div");
+        info.className = "cart-item-info";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+
+        const detail = document.createElement("p");
+        detail.textContent =
+            "Màu: " + item.color +
+            " | Dung lượng: " + item.storage + "GB";
+
+        const discount = document.createElement("p");
+        discount.style.color = "#16a34a";
+        discount.textContent =
+            "Khuyến mãi: giảm " + item.discount + "%";
+
+        const price = document.createElement("p");
+        price.textContent = "Đơn giá: " + formatMoney(item.price);
+
+        const subtotalText = document.createElement("p");
+        subtotalText.textContent =
+            "Thành tiền: " + formatMoney(subtotal);
+
+        const quantity = document.createElement("div");
+        quantity.className = "quantity";
+
+        const minus = document.createElement("button");
+        minus.textContent = "-";
+        minus.onclick = function() {
+            changeCartQuantity(index, -1);
+        };
+
+        const number = document.createElement("span");
+        number.textContent = item.quantity;
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.onclick = function() {
+            changeCartQuantity(index, 1);
+        };
+
+        quantity.append(minus, number, plus);
+
+        const remove = document.createElement("button");
+        remove.className = "remove-btn";
+        remove.textContent = "Xóa";
+        remove.onclick = function() {
+            removeCartItem(index);
+        };
+
+        info.append(
+            name,
+            detail,
+            discount,
+            price,
+            subtotalText,
+            quantity
+        );
+
+        div.append(info, remove);
+
+        cartList.appendChild(div);
+    });
+
+    cartTotal.textContent =
+        "Tổng tiền: " + formatMoney(total);
+}
+
+function changeCartQuantity(index, amount) {
+    cartItems[index].quantity += amount;
+
+    if (cartItems[index].quantity <= 0) {
+        cartItems.splice(index, 1);
+    }
+
+    updateCartCount();
+    displayCart();
+}
+
+function removeCartItem(index) {
+    cartItems.splice(index, 1);
+
+    updateCartCount();
+    displayCart();
+}
+
+// ==================================
+// THANH TOÁN
+// ==================================
+
+function checkout() {
+    if (cartItems.length === 0) {
+        alert("Giỏ hàng đang trống!");
+        return;
+    }
+
+    const total = cartItems.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("paymentTotal").textContent =
+        "Tổng thanh toán: " + formatMoney(total);
+
+    document.querySelectorAll('input[name="payment"]').forEach(input => {
+        input.checked = false;
+    });
+
+    document.getElementById("paymentChoices").style.display = "block";
+    document.getElementById("qrPayment").style.display = "none";
+    document.getElementById("addressForm").style.display = "none";
+
+    closeModal("cartModal");
+
+    document.getElementById("paymentModal").style.display = "flex";
+}
+
+function confirmPayment() {
+    const selected = document.querySelector(
+        'input[name="payment"]:checked'
+    );
+
+    if (!selected) {
+        alert("Vui lòng chọn phương thức thanh toán!");
+        return;
+    }
+
+    const method = selected.value;
+
+    const total = cartItems.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("paymentChoices").style.display = "none";
+
+    if (
+        method === "Visa" ||
+        method === "MasterCard" ||
+        method === "Ngân hàng nội địa"
+    ) {
+        document.getElementById("qrPayment").style.display = "block";
+
+        document.getElementById("qrTotal").textContent =
+            "Tổng thanh toán: " + formatMoney(total);
+    } else {
+        document.getElementById("addressForm").style.display = "block";
+
+        document.getElementById("codTotal").textContent =
+            "Tổng tiền: " + formatMoney(total);
+    }
+}
+
+function backToPayment() {
+    document.getElementById("paymentChoices").style.display = "block";
+    document.getElementById("qrPayment").style.display = "none";
+    document.getElementById("addressForm").style.display = "none";
+}
+
+function finishOrder() {
+    alert(
+        "ĐẶT HÀNG THÀNH CÔNG!\n\n" +
+        "Cảm ơn bạn đã mua hàng tại Mobile Star!"
+    );
+
+    completeOrder();
+}
+
+function confirmCOD(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+
+    if (!name || !phone || !address) {
+        alert("Vui lòng nhập đầy đủ thông tin giao hàng!");
+        return;
+    }
+
+    const total = cartItems.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    alert(
+        "ĐẶT HÀNG THÀNH CÔNG!\n\n" +
+        "Người nhận: " + name + "\n" +
+        "Số điện thoại: " + phone + "\n" +
+        "Địa chỉ: " + address + "\n" +
+        "Tổng tiền: " + formatMoney(total) + "\n\n" +
+        "Phương thức: Thanh toán khi nhận hàng\n\n" +
+        "Cảm ơn bạn đã mua hàng tại Mobile Star!"
+    );
+
+    completeOrder();
+}
+
+function completeOrder() {
+    cartItems = [];
+
+    updateCartCount();
+    displayCart();
+
+    document.getElementById("addressForm").reset();
+
+    document.getElementById("paymentChoices").style.display = "block";
+    document.getElementById("qrPayment").style.display = "none";
+    document.getElementById("addressForm").style.display = "none";
+
+    document.querySelectorAll('input[name="payment"]').forEach(input => {
+        input.checked = false;
+    });
+
+    closeModal("paymentModal");
+}
+
+// ==================================
+// ĐĂNG KÝ VÀ ĐĂNG NHẬP
+// ==================================
+
+function openLogin() {
+    authMode = "login";
+
+    document.getElementById("authTitle").textContent = "Đăng nhập";
+    document.getElementById("authSubmit").textContent = "Đăng nhập";
+    document.getElementById("nameField").style.display = "none";
+
+    document.getElementById("authName").required = false;
+
+    document.getElementById("authPassword").autocomplete = "current-password";
+
+    document.getElementById("switchText").innerHTML =
+        'Chưa có tài khoản? <span onclick="openRegister()">Đăng ký ngay</span>';
+
+    document.getElementById("authForm").reset();
+
+    document.getElementById("authModal").style.display = "flex";
+}
+
+function openRegister() {
+    authMode = "register";
+
+    document.getElementById("authTitle").textContent = "Đăng ký tài khoản";
+    document.getElementById("authSubmit").textContent = "Đăng ký";
+    document.getElementById("nameField").style.display = "block";
+
+    document.getElementById("authName").required = true;
+
+    document.getElementById("authPassword").autocomplete = "new-password";
+
+    document.getElementById("switchText").innerHTML =
+        'Đã có tài khoản? <span onclick="openLogin()">Đăng nhập</span>';
+
+    document.getElementById("authForm").reset();
+
+    document.getElementById("authModal").style.display = "flex";
+}
+
+function handleAuth(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("authName").value.trim();
+    const email = document.getElementById("authEmail").value.trim().toLowerCase();
+    const password = document.getElementById("authPassword").value;
+
+    if (!email || !password) {
+        alert("Vui lòng nhập email và mật khẩu!");
+        return;
+    }
+
+    if (authMode === "register") {
+        if (!name) {
+            alert("Vui lòng nhập họ và tên!");
+            return;
+        }
+
+        if (password.length < 6) {
+            alert("Mật khẩu phải có ít nhất 6 ký tự!");
+            return;
+        }
+
+        const exists = accounts.find(user => user.email === email);
+
+        if (exists) {
+            alert("Email này đã được đăng ký!");
+            return;
+        }
+
+        const newAccount = {
+            name: name,
+            email: email,
+            password: password
+        };
+
+        accounts.push(newAccount);
+
+        localStorage.setItem("accounts", JSON.stringify(accounts));
+
+        alert("Đăng ký tài khoản thành công! Hãy đăng nhập.");
+
+        openLogin();
+
+        document.getElementById("authEmail").value = email;
+
+    } else {
+        const account = accounts.find(user =>
+            user.email === email &&
+            user.password === password
+        );
+
+        if (account) {
+            currentUser = {
+                name: account.name,
+                email: account.email
+            };
+
+            localStorage.setItem(
+                "currentUser",
+                JSON.stringify(currentUser)
+            );
+
+            alert("Đăng nhập thành công! Xin chào " + account.name);
+
+            closeModal("authModal");
+            updateHeader();
+
+        } else {
+            alert("Email hoặc mật khẩu không chính xác!");
+        }
+    }
+}
+
+// ==================================
+// CẬP NHẬT HEADER SAU ĐĂNG NHẬP
+// ==================================
+
+function updateHeader() {
+    const header = document.getElementById("headerActions");
+
+    if (currentUser) {
+        header.innerHTML = `
+            <span style="color:#0754bd;font-weight:bold">
+                Xin chào, ${escapeHTML(currentUser.name)}
+            </span>
+
+            <button onclick="logout()">Đăng xuất</button>
+
+            <div class="cart" onclick="openCart()">
+                🛒 Giỏ hàng (<span id="cartCount">0</span>)
+            </div>
+        `;
+    } else {
+        header.innerHTML = `
+            <button onclick="openLogin()">Đăng nhập</button>
+
+            <button onclick="openRegister()">Đăng ký</button>
+
+            <div class="cart" onclick="openCart()">
+                🛒 Giỏ hàng (<span id="cartCount">0</span>)
+            </div>
+        `;
+    }
+
+    updateCartCount();
+}
+
+function logout() {
+    localStorage.removeItem("currentUser");
+
+    currentUser = null;
+
+    updateHeader();
+
+    showToast("Đã đăng xuất tài khoản!");
+}
+
+// ==================================
+// ĐĂNG NHẬP GOOGLE
+// ==================================
+
+async function loginGoogle() {
+    if (!firebaseReady) {
+        alert(
+            "Chưa cấu hình Firebase!\n" +
+            "Vui lòng thêm Firebase Config và bật Google Authentication."
+        );
+        return;
+    }
+
+    try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        const result = await firebaseAuth.signInWithPopup(provider);
+
+        const user = result.user;
+
+        currentUser = {
+            name: user.displayName || user.email,
+            email: user.email
+        };
+
+        localStorage.setItem(
+            "currentUser",
+            JSON.stringify(currentUser)
+        );
+
+        alert("Đăng nhập Google thành công!");
+
+        closeModal("authModal");
+        updateHeader();
+
+    } catch (error) {
+        console.error(error);
+        alert("Không thể đăng nhập Google: " + error.message);
+    }
+}
+
+// ==================================
+// ĐĂNG NHẬP FACEBOOK
+// ==================================
+
+async function loginFacebook() {
+    if (!firebaseReady) {
+        alert(
+            "Chưa cấu hình Firebase!\n" +
+            "Vui lòng thêm Firebase Config và bật Facebook Authentication."
+        );
+        return;
+    }
+
+    try {
+        const provider = new firebase.auth.FacebookAuthProvider();
+
+        const result = await firebaseAuth.signInWithPopup(provider);
+
+        const user = result.user;
+
+        currentUser = {
+            name: user.displayName || user.email,
+            email: user.email
+        };
+
+        localStorage.setItem(
+            "currentUser",
+            JSON.stringify(currentUser)
+        );
+
+        alert("Đăng nhập Facebook thành công!");
+
+        closeModal("authModal");
+        updateHeader();
+
+    } catch (error) {
+        console.error(error);
+        alert("Không thể đăng nhập Facebook: " + error.message);
+    }
+}
+
+// ==================================
+// ĐÓNG MODAL
+// ==================================
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+window.onclick = function(event) {
+    [
+        "productModal",
+        "cartModal",
+        "authModal",
+        "paymentModal"
+    ].forEach(id => {
+        const modal = document.getElementById(id);
+
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    });
+};
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        [
+            "productModal",
+            "cartModal",
+            "authModal",
+            "paymentModal"
+        ].forEach(id => {
+            closeModal(id);
+        });
+    }
+});
+
+// ==================================
+// KHỞI CHẠY WEBSITE
+// ==================================
+
+displayProducts(products);
+updateCartCount();
+updateHeader();
+
+</script>
+
+</body>
+</html>
